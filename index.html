@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Wire Puzzle</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+        
+        <!-- Header -->
+        <header class="glass-panel slide-down">
+            <h1>Neural <span>Wire</span></h1>
+            <p>Connect the energy source to all receptors to restore the network.</p>
+        </header>
+
+        <!-- Level Info & Scoring -->
+        <div class="status-panel glass-panel slide-left">
+            <div class="status-item">
+                <span class="label">LEVEL</span>
+                <span class="value" id="levelDisplay">1</span>
+            </div>
+            <div class="status-item">
+                <span class="label">WIRES LEFT</span>
+                <span class="value" id="wiresDisplay">3</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-panel glass-panel slide-up">
+            <button id="resetLevelBtn" class="secondary-btn">Reset Level</button>
+            <button id="runEnergyBtn" class="primary-btn pulse">Power On</button>
+        </div>
+
+        <!-- Level Complete Modal -->
+        <div id="levelCompleteModal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2>Network Restored!</h2>
+                <p>Energy flow stabilized.</p>
+                <button id="nextLevelBtn" class="primary-btn">Next Level</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

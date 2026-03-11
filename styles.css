@@ -1,0 +1,215 @@
+:root {
+    --bg-dark: #07070a;
+    --energy-off: #2a2a35;
+    --energy-source: #00e5ff;
+    --energy-target: #ff0055;
+    --energy-wire: #bf00ff;
+    --glass-bg: rgba(20, 20, 30, 0.4);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --text-main: #f0f0f5;
+    --text-muted: #8a8a9e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow: hidden; /* Prevent scrolling, it's a game */
+    height: 100vh;
+    width: 100vw;
+}
+
+/* ----------------- CANVAS ----------------- */
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    cursor: crosshair;
+}
+
+/* ----------------- UI LAYER ----------------- */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none; /* Let canvas clicks pass through */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 30px;
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 20px;
+    pointer-events: auto; /* Enable clicks on panels */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Header */
+header {
+    align-self: flex-start;
+    max-width: 350px;
+}
+
+header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+    color: var(--text-main);
+}
+
+header span {
+    color: var(--energy-wire);
+    text-shadow: 0 0 10px rgba(191, 0, 255, 0.5);
+}
+
+header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* Status Panel (Level & Wires) */
+.status-panel {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    gap: 30px;
+}
+
+.status-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.status-item .label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.status-item .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--energy-source);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+/* Controls (Bottom Right) */
+.controls-panel {
+    align-self: flex-end;
+    display: flex;
+    gap: 15px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.primary-btn {
+    background: var(--energy-wire);
+    color: white;
+    box-shadow: 0 0 15px rgba(191, 0, 255, 0.4);
+}
+
+.primary-btn:hover {
+    background: #d033ff;
+    box-shadow: 0 0 25px rgba(191, 0, 255, 0.7);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--glass-border);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Modal for Level Complete */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.5s ease;
+}
+
+.modal.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-content {
+    text-align: center;
+    padding: 40px;
+    transform: scale(1);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal.hidden .modal-content {
+    transform: scale(0.8);
+}
+
+.modal-content h2 {
+    font-size: 2.5rem;
+    color: var(--energy-source);
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+}
+
+.modal-content p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* Animations */
+.slide-down { animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.slide-up { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.slide-left { animation: slideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+@keyframes slideDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
