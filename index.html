@@ -1,23 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neural Wire Puzzle</title>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <!-- Game Canvas -->
     <canvas id="gameCanvas"></canvas>
 
     <!-- UI Overlay -->
     <div id="ui-layer">
-        
+
         <!-- Header -->
         <header class="glass-panel slide-down">
             <h1>Neural <span>Wire</span></h1>
-            <p>Connect the energy source to all receptors to restore the network.</p>
+            <p>Connect the energy source to all receptors to restore the network. Right-click a node to remove its wires.</p>
         </header>
 
         <!-- Level Info & Scoring -->
@@ -29,6 +32,16 @@
             <div class="status-item">
                 <span class="label">WIRES LEFT</span>
                 <span class="value" id="wiresDisplay">3</span>
+            </div>
+        </div>
+
+        <!-- Level Info Modal (Before Level Starts) -->
+        <div id="levelInfoModal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <h2 id="infoTitle">Level 1</h2>
+                <p id="infoDesc">Basic mechanics.</p>
+                <div id="infoLegend" class="legend-container"></div>
+                <button id="startLevelBtn" class="primary-btn pulse">Start Level</button>
             </div>
         </div>
 
@@ -51,4 +64,5 @@
 
     <script src="app.js"></script>
 </body>
+
 </html>

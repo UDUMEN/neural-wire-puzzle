@@ -4,6 +4,8 @@
     --energy-source: #00e5ff;
     --energy-target: #ff0055;
     --energy-wire: #bf00ff;
+    --energy-amplifier: #00ff66; /* New: Green checkpoint */
+    --energy-limited: #ffaa00;   /* New: Orange single-out */
     --glass-bg: rgba(20, 20, 30, 0.4);
     --glass-border: rgba(255, 255, 255, 0.05);
     --text-main: #f0f0f5;
@@ -58,8 +60,15 @@ body {
     border: 1px solid var(--glass-border);
     border-radius: 12px;
     padding: 20px;
-    pointer-events: auto; /* Enable clicks on panels */
+    pointer-events: none; /* Let canvas clicks pass through the general panel area */
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.glass-panel button,
+.glass-panel h1,
+.glass-panel p,
+.glass-panel .status-item {
+    pointer-events: auto; /* Buttons and text can still be interacted with if needed */
 }
 
 /* Header */
@@ -144,8 +153,12 @@ button {
 
 .primary-btn:hover {
     background: #d033ff;
-    box-shadow: 0 0 25px rgba(191, 0, 255, 0.7);
+    box-shadow: 0 0 30px rgba(191, 0, 255, 0.8);
     transform: translateY(-2px);
+}
+
+.primary-btn:active {
+    transform: scale(0.95);
 }
 
 .secondary-btn {
@@ -166,7 +179,7 @@ button {
     width: 100vw;
     height: 100vh;
     background: rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(10px);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -182,14 +195,18 @@ button {
 }
 
 .modal-content {
+    background: rgba(10, 10, 15, 0.95);
     text-align: center;
     padding: 40px;
     transform: scale(1);
     transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--energy-source);
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
 }
 
 .modal.hidden .modal-content {
     transform: scale(0.8);
+    pointer-events: none;
 }
 
 .modal-content h2 {
@@ -201,8 +218,36 @@ button {
 
 .modal-content p {
     color: var(--text-muted);
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.legend-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    text-align: left;
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.legend-node {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px currentColor;
 }
 
 /* Animations */
